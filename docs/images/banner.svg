@@ -1,0 +1,76 @@
+<svg width="1440" height="440" viewBox="0 0 1440 440" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Город говорит спасибо</title>
+  <desc id="desc">Городской сервис участия в мероприятиях с баллами, наградами и ИИ-модерацией</desc>
+  <defs>
+    <linearGradient id="bg" x1="80" y1="24" x2="1330" y2="450" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#071637"/>
+      <stop offset="0.55" stop-color="#123F91"/>
+      <stop offset="1" stop-color="#3478F6"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="white" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="white" stop-opacity="0.07"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="1020" y1="74" x2="1224" y2="282" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B8F5DA"/>
+      <stop offset="1" stop-color="#54D7B0"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#020B22" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <rect width="1440" height="440" rx="28" fill="url(#bg)"/>
+  <circle cx="1250" cy="-20" r="310" fill="#76A7FF" fill-opacity="0.12"/>
+  <circle cx="1140" cy="182" r="230" stroke="white" stroke-opacity="0.09" stroke-width="2"/>
+  <circle cx="1140" cy="182" r="176" stroke="white" stroke-opacity="0.09" stroke-width="2"/>
+  <path d="M0 360C230 315 382 405 616 362C848 320 1080 304 1440 358V440H0V360Z" fill="#06132F" fill-opacity="0.34"/>
+
+  <g opacity="0.34" fill="#A9C8FF">
+    <rect x="790" y="308" width="56" height="86" rx="4"/>
+    <rect x="855" y="274" width="74" height="120" rx="4"/>
+    <rect x="940" y="325" width="52" height="69" rx="4"/>
+    <rect x="1248" y="286" width="68" height="108" rx="4"/>
+    <rect x="1325" y="320" width="46" height="74" rx="4"/>
+  </g>
+  <g fill="#D8E7FF" fill-opacity="0.52">
+    <path d="M1080 394V264H1092V238H1104V214L1116 190L1128 214V238H1140V264H1152V394H1080Z"/>
+    <path d="M1050 394V304H1062V284L1074 268L1086 284V304H1098V394H1050Z"/>
+    <path d="M1134 394V304H1146V284L1158 268L1170 284V304H1182V394H1134Z"/>
+    <rect x="1024" y="386" width="182" height="12" rx="6"/>
+  </g>
+
+  <g font-family="Golos Text, Inter, Arial, sans-serif">
+    <text x="88" y="82" fill="#A9C8FF" font-size="22" font-weight="600" letter-spacing="3">ХАКАТОН «МОЯ КАЗАНЬ» · КЕЙС №2</text>
+    <text x="84" y="180" fill="white" font-size="76" font-weight="700" letter-spacing="-2">Город говорит</text>
+    <text x="84" y="264" fill="white" font-size="76" font-weight="700" letter-spacing="-2">спасибо</text>
+    <text x="88" y="320" fill="#D8E7FF" font-size="25">Мероприятия, баллы и награды — с ИИ-модерацией</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="88" y="352" width="302" height="48" rx="24" fill="white" fill-opacity="0.12" stroke="white" stroke-opacity="0.22"/>
+    <circle cx="116" cy="376" r="8" fill="#72E4BC"/>
+    <text x="138" y="384" fill="white" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="1.2">HUMAN IN THE LOOP</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <circle cx="1110" cy="130" r="92" fill="url(#coin)"/>
+    <circle cx="1110" cy="130" r="75" stroke="white" stroke-opacity="0.55" stroke-width="3"/>
+    <path d="M1110 169L1064 126C1038 102 1069 65 1095 88L1110 102L1125 88C1151 65 1182 102 1156 126L1110 169Z" fill="#0B3979"/>
+  </g>
+
+  <g filter="url(#shadow)" font-family="Inter, Arial, sans-serif">
+    <rect x="930" y="246" width="240" height="76" rx="18" fill="url(#glass)" stroke="white" stroke-opacity="0.28"/>
+    <circle cx="970" cy="284" r="17" fill="#72E4BC"/>
+    <path d="M961 284L967 290L979 277" stroke="#092757" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1000" y="280" fill="#CFE0FF" font-size="15">УЧАСТИЕ ПОДТВЕРЖДЕНО</text>
+    <text x="1000" y="303" fill="white" font-size="22" font-weight="700">+25 баллов</text>
+  </g>
+
+  <g filter="url(#shadow)" font-family="Inter, Arial, sans-serif">
+    <rect x="1178" y="194" width="190" height="62" rx="16" fill="white" fill-opacity="0.95"/>
+    <path d="M1202 225L1210 233L1225 216" stroke="#2863D8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1240" y="222" fill="#70809F" font-size="13">МОДЕРАЦИЯ</text>
+    <text x="1240" y="241" fill="#071637" font-size="17" font-weight="700">Проверено</text>
+  </g>
+</svg>
