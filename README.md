@@ -23,7 +23,7 @@
   </p>
 </div>
 
-Проект команды **JSON** для кейса №2 хакатона «Моя Казань». Жители участвуют в городских мероприятиях, получают баллы и обменивают их на награды. Главная особенность — **автоматическая проверка заявок с human-in-the-loop**: скрипты и LLM снимают рутину с модератора, но не публикуют мероприятие самостоятельно.
+Проект команды **JSON** для хакатона, организованного Школой 21 и партнёрами кампуса — мэрией Казани и «Технократией», которые выступили кейсодержателями. Команда разрабатывала кейс мэрии Казани «Город говорит спасибо»: жители участвуют в городских мероприятиях, получают баллы и обменивают их на награды. Главная особенность — **автоматическая проверка заявок с human-in-the-loop**: скрипты и LLM снимают рутину с модератора, но не публикуют мероприятие самостоятельно.
 
 ## Интерфейс
 
@@ -151,25 +151,12 @@ cd backend
 
 ## Команда JSON
 
-<div align="center">
-  <a href="https://github.com/AlbertKhanmurzin">
-    <img src="https://github.com/AlbertKhanmurzin.png" width="72" alt="AlbertKhanmurzin"><br>
-    <sub><b>Albert Khanmurzin</b></sub>
-  </a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/lavrushka21">
-    <img src="https://github.com/lavrushka21.png" width="72" alt="Alyona"><br>
-    <sub><b>Alyona</b></sub>
-  </a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/semsla">
-    <img src="https://github.com/semsla.png" width="72" alt="Vyacheslav Semyonov"><br>
-    <sub><b>Vyacheslav Semyonov</b></sub>
-  </a>
-</div>
+| [Albert Khanmurzin](https://github.com/AlbertKhanmurzin) | [Alyona](https://github.com/lavrushka21) | [Vyacheslav Semyonov](https://github.com/semsla) |
+|:---:|:---:|:---:|
+| <img src="https://github.com/AlbertKhanmurzin.png" width="96" alt="Albert Khanmurzin"> | <img src="https://github.com/lavrushka21.png" width="96" alt="Alyona"> | <img src="https://github.com/semsla.png" width="96" alt="Vyacheslav Semyonov"> |
 
 ---
 
 <div align="center">
-  <sub>Хакатон «Моя Казань» · Кейс №2 · 2026</sub>
+  <sub>Хакатон Школы 21 и партнёров кампуса · Кейс мэрии Казани «Город говорит спасибо» · 2026</sub>
 </div>
