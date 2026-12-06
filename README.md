@@ -71,11 +71,13 @@ git clone https://github.com/AlbertKhanmurzin/JSON-The-city-says-thank-you.git
 cd JSON-The-city-says-thank-you
 ./run.sh
 ```
+Для запуска с LLM вместо mock: `./run.sh openai` (потребуется `OPENAI_API_KEY`) или `./run.sh ollama` (нужна локальная Ollama). Подробная настройка — ниже.
+
 
 По умолчанию доступны:
 
 - Сервис: <http://localhost:8080/thanks.html>
-- Портал «Моя Казань»: <http://localhost:8080/>
+- Иннеграция с порталом «Моя Казань»: <http://localhost:8080/>
 - Swagger UI: <http://localhost:8080/swagger-ui.html>
 
 Если порт занят, скрипт выберет свободный и напечатает актуальные адреса. Запуск использует детерминированный mock-агент, поэтому демо воспроизводимо и работает офлайн после загрузки зависимостей.
@@ -93,9 +95,9 @@ cd JSON-The-city-says-thank-you
 Для дополнительных сценариев также доступны `resident2` и `resident3`.
 
 <details>
-<summary><strong>Подключить реальную LLM вместо mock</strong></summary>
+<summary><strong>Подключить реальную LLM вместо mock: подробная настройка</strong></summary>
 
-### OpenAI-совместимый API
+#### OpenAI-совместимый API
 
 ```bash
 export OPENAI_API_KEY="sk-..."
@@ -104,7 +106,7 @@ export OPENAI_API_KEY="sk-..."
 
 По умолчанию: `https://api.openai.com/v1`, модель `gpt-4.1-mini`. Переопределяются через `OPENAI_BASE_URL` и `OPENAI_MODEL`.
 
-### Локальная Ollama
+#### Локальная Ollama
 
 ```bash
 ollama pull qwen2.5:7b
