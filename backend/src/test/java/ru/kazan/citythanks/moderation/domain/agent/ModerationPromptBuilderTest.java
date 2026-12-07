@@ -49,6 +49,36 @@ class ModerationPromptBuilderTest {
     }
 
     @Test
+    void includesConsistencyAndFactRules() {
+        VerdictRegistry registry = new VerdictRegistryConfiguration().verdictRegistry();
+        ModerationPromptBuilder builder = new ModerationPromptBuilder(registry);
+
+        ModerationPrompt prompt = builder.build(CheckFixtures.survey(), List.of());
+
+        assertThat(prompt.systemPrompt())
+                .contains("Сверяй название, описание, вопросы опроса")
+                .contains("TITLE_DESCRIPTION_MISMATCH")
+                .contains("POINTS_MISMATCH")
+                .contains("VERIFICATION_TYPE_MISMATCH")
+                .contains("LOCATION_FACT_MISMATCH")
+                .contains("PAID_PARTICIPATION")
+                .contains("Татарский язык")
+                .contains("Перед тем как вернуть ALLOW");
+    }
+
+    @Test
+    void showsLocalKazanTimeNextToUtcDates() {
+        VerdictRegistry registry = new VerdictRegistryConfiguration().verdictRegistry();
+        ModerationPromptBuilder builder = new ModerationPromptBuilder(registry);
+
+        ModerationPrompt prompt = builder.build(CheckFixtures.survey(), List.of());
+
+        assertThat(prompt.userPrompt())
+                .contains("Начало: " + CheckFixtures.STARTS_AT + " (UTC) = 11.05.2026 15:00 по местному времени Казани")
+                .contains("Окончание: " + CheckFixtures.ENDS_AT + " (UTC) = 12.05.2026 15:00 по местному времени Казани");
+    }
+
+    @Test
     void includesNewVerdictFromRegistryInPrompt() {
         List<VerdictDefinition> definitions = new ArrayList<>(
                 new VerdictRegistryConfiguration().verdictRegistry().definitions());

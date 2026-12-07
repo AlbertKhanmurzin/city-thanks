@@ -6,6 +6,9 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import ru.kazan.citythanks.event.api.EventApi;
+import ru.kazan.citythanks.event.api.EventVersionView;
+import ru.kazan.citythanks.event.api.EventView;
 
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.hasSize;
@@ -20,6 +23,9 @@ class DemoDataSeederTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @Autowired
+    private EventApi eventApi;
 
     @Test
     void demoProfileContainsUsersEventsAndRewards() throws Exception {
@@ -68,5 +74,54 @@ class DemoDataSeederTest {
 
         mockMvc.perform(get("/v3/api-docs"))
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    void demoProfileContainsEventPreparedForManualModeration() throws Exception {
+        String eventId = eventIdByTitle("Субботник «Чистый берег»");
+
+        mockMvc.perform(get("/api/v1/moderation/events")
+                        .header("X-Demo-User", "moderator"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[?(@.currentVersionData.title == 'Субботник «Чистый берег»' && @.isChanged == true)]",
+                        hasSize(1)));
+
+        mockMvc.perform(get("/api/v1/moderation/events/{id}", eventId)
+                        .header("X-Demo-User", "moderator"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.currentVersion").value(2))
+                .andExpect(jsonPath("$.bucket").value("NEW"))
+                .andExpect(jsonPath("$.agentNoIssues").value(true))
+                .andExpect(jsonPath("$.currentVersionData.title").value("Субботник «Чистый берег»"))
+                .andExpect(jsonPath("$.versionHistory", hasSize(2)))
+                .andExpect(jsonPath("$.decisionHistory", hasSize(3)))
+                .andExpect(jsonPath("$.decisionHistory[?(@.source == 'MODERATOR' && @.verdict == 'REVIEW')]",
+                        hasSize(1)));
+
+        mockMvc.perform(get("/api/v1/moderation/events/{id}/diff", eventId)
+                        .header("X-Demo-User", "moderator"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.fromVersion").value(1))
+                .andExpect(jsonPath("$.toVersion").value(2))
+                .andExpect(jsonPath("$.changes[?(@.field == 'title')]", hasSize(1)))
+                .andExpect(jsonPath("$.changes[?(@.field == 'description')]", hasSize(1)));
+
+        mockMvc.perform(get("/api/v1/organizer/events/{id}", eventId)
+                        .header("X-Demo-User", "organizer"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("PENDING_MODERATION"))
+                .andExpect(jsonPath("$.currentVersion").value(2));
+    }
+
+    private String eventIdByTitle(String title) {
+        for (EventView event : eventApi.findByOrganizer("organizer")) {
+            String currentTitle = eventApi.findVersion(event.id(), event.currentVersion())
+                    .map(EventVersionView::title)
+                    .orElse("");
+            if (title.equals(currentTitle)) {
+                return event.id();
+            }
+        }
+        throw new IllegalStateException("Демо-мероприятие не найдено: " + title);
     }
 }

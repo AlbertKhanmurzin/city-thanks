@@ -109,11 +109,13 @@ export OPENAI_API_KEY="sk-..."
 #### Локальная Ollama
 
 ```bash
-ollama pull qwen2.5:7b
+ollama pull qwen2.5:14b
 ./run.sh ollama
 ```
 
 Адрес и модель переопределяются через `OLLAMA_BASE_URL` и `OLLAMA_MODEL`. Скрипт проверит доступность Ollama и наличие модели до запуска.
+
+Модель по умолчанию — `qwen2.5:14b`: на корпусе проверочных кейсов (`backend/src/test/resources/agent-quality/corpus.json`) она не пропускает противоречивые заявки и ложные факты о городе, тогда как `qwen2.5:7b` пропускает больше половины таких кейсов. На CPU одна проверка занимает 40–140 секунд, поэтому `run.sh ollama` поднимает `moderation.checking-timeout` до 180 секунд (`OLLAMA_CHECKING_TIMEOUT`) и таймаут демо-сидинга до 300 секунд (`OLLAMA_SEED_TIMEOUT`). Модель меньшего размера можно задать через `OLLAMA_MODEL`, но качество проверки заметно падает.
 
 В mock-режиме вердикт можно задать маркером в описании мероприятия: `[MOCK:ALLOW]`, `[MOCK:REVIEW]`, `[MOCK:DENY]`, `[MOCK:ERROR]`, `[MOCK:TIMEOUT]`, `[MOCK:INVALID]`.
 
@@ -127,6 +129,17 @@ cd backend
 ```
 
 Набор включает unit-тесты, MockMvc, ArchUnit-проверку архитектурных границ и сквозной `DemoScenarioE2ETest`. Внешняя LLM и API-ключи для тестов не нужны.
+
+### Проверка качества LLM-агента
+
+Корпус проверочных кейсов — `backend/src/test/resources/agent-quality/corpus.json` (чистые заявки, расхождение названия и описания, противоречия с баллами/датами/слотами/типом подтверждения, ложные факты о Казани, размытые описания, prompt injection, нечитаемый текст, платное участие). Стенд `AgentQualityHarness` прогоняет его через боевой промпт, схему ответа и валидатор; в обычном прогоне тестов он пропускается.
+
+```bash
+cd backend
+AGENT_QUALITY=1 AGENT_QUALITY_MODEL=qwen2.5:14b ./gradlew test --tests '*AgentQualityHarness'
+```
+
+Отчёт: `backend/build/agent-quality/<label>.txt` и `.json`. Настройки прогона — переменные `AGENT_QUALITY_*` (модель, temperature, seed, num-predict, structured-output, retries, think, parallel, label, prompt-file, фильтр кейсов).
 
 ## Архитектура
 

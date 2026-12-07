@@ -42,13 +42,13 @@ class ModerationAgentConfigurationTest {
     }
 
     @Test
-    void ollamaUsesQwenByDefault() {
+    void ollamaUsesQwen14bByDefault() {
         contextRunner
                 .withPropertyValues("moderation.agent.provider=ollama")
                 .run(context -> {
                     assertThat(context).hasNotFailed();
                     OllamaAgent agent = (OllamaAgent) context.getBean(ModerationAgent.class);
-                    assertThat(ReflectionTestUtils.getField(agent, "model")).isEqualTo("qwen2.5:7b");
+                    assertThat(ReflectionTestUtils.getField(agent, "model")).isEqualTo("qwen2.5:14b");
                 });
     }
 

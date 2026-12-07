@@ -250,6 +250,8 @@ public class DemoDataSeeder implements ApplicationRunner {
         ));
         ensureReviewSample(reviewId);
 
+        seedManualModerationEvent();
+
         String pendingId = createEvent(new EventVersionDraft(
                 "Демо-заявка, допущенная ИИ",
                 "Типовая заявка, ожидает решения модератора.",
@@ -277,6 +279,57 @@ public class DemoDataSeeder implements ApplicationRunner {
                 null
         ));
         ensureDeniedSample(deniedId);
+    }
+
+    /**
+     * Заявка с историей для ручного теста: модератор вернул неполную версию,
+     * организатор уточнил описание, и исправленная версия ждёт решения.
+     */
+    private void seedManualModerationEvent() {
+        Instant startsAt = clock.instant().plus(Duration.ofDays(2));
+        Instant endsAt = startsAt.plus(Duration.ofHours(3));
+        String eventId = createEvent(new EventVersionDraft(
+                "Субботник на набережной",
+                "Поможем набережной после выходных: уберём мусор и приведём территорию в порядок. "
+                        + "Участникам начислим 25 баллов.",
+                null,
+                25,
+                startsAt,
+                endsAt,
+                VerificationType.QR,
+                null,
+                20,
+                null
+        ));
+
+        awaitSettled(eventId);
+        moderatorDecisionService.decide(
+                eventId,
+                MODERATOR,
+                new ModeratorDecisionCommand(
+                        1,
+                        "REVIEW",
+                        null,
+                        "Укажите точку сбора, условия выдачи инвентаря и что взять с собой.",
+                        null
+                )
+        );
+
+        eventService.editEvent(eventId, ORGANIZER, new EventVersionDraft(
+                "Субботник «Чистый берег»",
+                "Встречаемся у главного входа в парк Горького. Вместе уберём берег Казанки, "
+                        + "рассортируем мусор и посадим цветы. Перчатки, мешки и инвентарь выдадим на месте; "
+                        + "возьмите воду и удобную обувь. За участие начислим 25 баллов.",
+                IMAGE_QR,
+                25,
+                startsAt,
+                endsAt,
+                VerificationType.QR,
+                null,
+                20,
+                null
+        ));
+        awaitSettled(eventId);
     }
 
     /**

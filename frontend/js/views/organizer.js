@@ -46,6 +46,10 @@ function statusCounts(events) {
   };
 }
 
+function organizerCommentTitle(event) {
+  return event?.decisionSource === 'AGENT' ? 'Замечание ИИ-агента' : 'Комментарий модератора';
+}
+
 function organizerCard(event) {
   const version = event.versionData ?? {};
   const comment = event.organizerComment || event.denyReason;
@@ -155,7 +159,7 @@ function statusBanner(event) {
   const warnings = Array.isArray(event.warnings) ? event.warnings : [];
   let text = '';
   if (event.status === 'CHECKING') {
-    text = 'Заявка проверяется. Скрипты уже пройдены, ждём ответ ИИ-агента — обычно это занимает несколько секунд, максимум 60.';
+    text = 'Заявка проверяется. Скрипты уже пройдены, ждём ответ ИИ-агента — обычно это занимает несколько секунд, при локальной модели — до нескольких минут.';
   } else if (event.status === 'PENDING_MODERATION') {
     text = 'ИИ-проверка пройдена. Мероприятие ждёт решения модератора — только после его разрешения оно появится в каталоге.';
   } else if (event.status === 'PUBLISHED') {
@@ -174,7 +178,7 @@ function statusBanner(event) {
         ${event.decisionSource ? `<span class="pill">${escapeHtml(event.decisionSource === 'AGENT' ? 'рекомендация ИИ' : event.decisionSource === 'MODERATOR' ? 'решение модератора' : 'скрипт')}</span>` : ''}
       </div>
       <div class="status-banner__body">${escapeHtml(text)}</div>
-      ${event.organizerComment ? `<div class="alert alert--warning" style="margin-top:14px"><strong>Комментарий модератора</strong>${escapeHtml(event.organizerComment)}</div>` : ''}
+      ${event.organizerComment ? `<div class="alert alert--warning" style="margin-top:14px"><strong>${organizerCommentTitle(event)}</strong>${escapeHtml(event.organizerComment)}</div>` : ''}
       ${event.denyReason ? `<div class="alert alert--danger" style="margin-top:14px"><strong>Причина отказа</strong>${escapeHtml(event.denyReason)}</div>` : ''}
       ${failures.length > 0 ? `
         <div class="alert alert--danger" style="margin-top:14px">
@@ -395,7 +399,7 @@ export async function renderOrganizerDetail(ctx, eventId) {
           </div>
           ${isQr ? `<div class="alert small" style="margin-top:14px">Сгенерируйте QR-токен и передайте его участникам на площадке.</div>` : ''}
         </section>
-        ${event.organizerComment ? `<section class="event-card-panel"><h2>Комментарий модератора</h2><div class="alert alert--warning">${escapeHtml(event.organizerComment)}</div></section>` : ''}
+        ${event.organizerComment ? `<section class="event-card-panel"><h2>${organizerCommentTitle(event)}</h2><div class="alert alert--warning">${escapeHtml(event.organizerComment)}</div></section>` : ''}
         ${event.denyReason ? `<section class="event-card-panel"><h2>Причина отказа</h2><div class="alert alert--danger">${escapeHtml(event.denyReason)}</div></section>` : ''}
       </aside>
     </div>

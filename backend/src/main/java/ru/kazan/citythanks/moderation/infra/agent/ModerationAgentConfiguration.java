@@ -35,7 +35,7 @@ public class ModerationAgentConfiguration {
             ObjectMapper objectMapper,
             AgentResponseValidator agentResponseValidator,
             @Value("${moderation.agent.ollama.base-url:http://localhost:11434}") String baseUrl,
-            @Value("${moderation.agent.ollama.model:qwen2.5:7b}") String model,
+            @Value("${moderation.agent.ollama.model:qwen2.5:14b}") String model,
             @Value("${moderation.agent.ollama.temperature:0}") double temperature,
             @Value("${moderation.agent.ollama.seed:42}") int seed,
             @Value("${moderation.agent.ollama.num-predict:1024}") int numPredict,
